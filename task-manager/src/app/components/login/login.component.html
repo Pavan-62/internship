@@ -1,0 +1,64 @@
+<div class="login-container" role="main" aria-label="Login page">
+  <mat-card class="login-form-card" role="form" aria-labelledby="login-title">
+    <mat-card-header>
+      <mat-card-title id="login-title" class="title">Login to your account</mat-card-title>
+      <mat-card-subtitle class="subtitle">Please sign in with your credentials</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form (ngSubmit)="onSubmit()" class="login-form" autocomplete="on" novalidate>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input
+            matInput
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+            autocomplete="email" />
+          <mat-icon matSuffix>email</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            autocomplete="current-password" />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        <div class="error-area" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          class="full-width login-button"
+          [disabled]="isLoading">
+          <mat-icon *ngIf="isLoading" class="spinning">refresh</mat-icon>
+          {{ isLoading ? 'Signing In...' : 'Sign In' }}
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="card-actions">
+      <p class="signup-link">
+        Don't have an account?
+        <a routerLink="/signup" class="link">Sign up here</a>
+      </p>
+    </mat-card-actions>
+  </mat-card>
+</div>

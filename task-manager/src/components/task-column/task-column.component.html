@@ -1,0 +1,30 @@
+<div class="task-column" [style.border-top-color]="column.color">
+  <div class="column-header">
+    <h2 class="column-title">{{ column.title }}</h2>
+    <span class="task-count">{{ column.tasks.length }}</span>
+  </div>
+  
+  <div class="column-content">
+    <div 
+      class="task-list" 
+      cdkDropList 
+      [id]="column.id"
+      [cdkDropListData]="column.tasks"
+      [cdkDropListConnectedTo]="['todo', 'in-progress', 'completed']"
+      (cdkDropListDropped)="onDrop($event)"
+      [cdkDropListDisabled]="false">
+      
+      <app-task-card 
+        *ngFor="let task of column.tasks; trackBy: trackByTaskId" 
+        [task]="task">
+      </app-task-card>
+    </div>
+    
+    <button 
+      *ngIf="showNewTaskButton" 
+      class="new-task-btn" 
+      (click)="onNewTaskClick()">
+      + New Task
+    </button>
+  </div>
+</div>

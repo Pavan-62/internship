@@ -1,0 +1,84 @@
+<nav class="navbar">
+  <div class="navbar-brand">
+    <mat-icon class="logo-icon">view_kanban</mat-icon>
+    <h1 class="navbar-title">Kanban Flow</h1>
+  </div>
+  
+  <div class="navbar-actions">
+    <!-- Not logged in state -->
+    <div *ngIf="!isLoggedIn" class="auth-buttons">
+      <button mat-button color="primary" (click)="onLogin()">
+        <mat-icon>login</mat-icon>
+        Login
+      </button>
+      <button mat-raised-button color="primary" (click)="onSignup()">
+        <mat-icon>person_add</mat-icon>
+        Sign Up
+      </button>
+    </div>
+    
+    <!-- Logged in state -->
+    <div *ngIf="isLoggedIn" class="user-actions">
+      <!-- Board Action Buttons -->
+      <div class="board-actions">
+        <button 
+          mat-raised-button 
+          color="accent"
+          (click)="onAddTask()"
+          matTooltip="Add New Task"
+          class="action-btn">
+          <mat-icon>add_task</mat-icon>
+          Add Task
+        </button>
+        <button 
+          mat-raised-button 
+          color="primary"
+          (click)="onAddColumn()"
+          matTooltip="Add New Column"
+          class="action-btn">
+          <mat-icon>add_box</mat-icon>
+          Add Column
+        </button>
+      </div>
+      
+      <!-- User Menu -->
+      <button 
+        mat-icon-button 
+        matTooltip="Notifications"
+        (click)="onNotificationsClick()"
+        class="notification-btn">
+        <mat-icon>notifications</mat-icon>
+        <span class="notification-badge" *ngIf="hasNotifications">3</span>
+      </button>
+      
+      <button 
+        mat-icon-button 
+        [matMenuTriggerFor]="userMenu"
+        matTooltip="User Menu"
+        class="profile-btn">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      
+      <mat-menu #userMenu="matMenu">
+        <div class="user-menu-header">
+          <div class="user-info">
+            <mat-icon>account_circle</mat-icon>
+            <div class="user-details">
+              <span class="user-name">{{ currentUser?.name }}</span>
+              <span class="user-email">{{ currentUser?.email }}</span>
+            </div>
+          </div>
+        </div>
+        <mat-divider></mat-divider>
+        <button mat-menu-item (click)="onProfileClick()">
+          <mat-icon>person</mat-icon>
+          <span>Profile</span>
+        </button>
+        <button mat-menu-item (click)="onLogout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</nav>

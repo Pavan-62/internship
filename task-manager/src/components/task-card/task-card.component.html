@@ -1,0 +1,33 @@
+<div class="task-card" cdkDrag>
+  <div class="task-header">
+    <h3 class="task-title">{{ task.title }}</h3>
+    <span class="priority-badge" [style.background-color]="getPriorityColor()">
+      {{ getPriorityLabel() }}
+    </span>
+  </div>
+  
+  <p class="task-description">{{ task.description }}</p>
+  
+  <div class="task-footer">
+    <span class="due-date">
+      <i class="calendar-icon">📅</i>
+      {{ formatDate(task.dueDate) }}
+    </span>
+  </div>
+  
+  <!-- Drag preview -->
+  <div class="drag-preview" *cdkDragPreview>
+    <div class="task-card">
+      <div class="task-header">
+        <h3 class="task-title">{{ task.title }}</h3>
+        <span class="priority-badge" [style.background-color]="getPriorityColor()">
+          {{ getPriorityLabel() }}
+        </span>
+      </div>
+      <p class="task-description">{{ task.description }}</p>
+    </div>
+  </div>
+  
+  <!-- Drag placeholder -->
+  <div class="drag-placeholder" *cdkDragPlaceholder></div>
+</div>

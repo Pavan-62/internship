@@ -1,0 +1,158 @@
+.signup-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 450px;
+  z-index: 1;
+  position: relative;
+}
+
+.signup-form-card {
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  background: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+mat-card-title {
+  text-align: center;
+  color: #333;
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  margin-top: 0;
+}
+
+mat-card-subtitle {
+  text-align: center;
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  margin-top: 0;
+}
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* Fix Material form field layout shifting */
+mat-form-field {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+mat-form-field .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+mat-form-field .mat-mdc-text-field-wrapper {
+  margin-bottom: 0;
+}
+
+.signup-button {
+  height: 48px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  background-color: #2D3250;
+  color: white;
+}
+
+.signup-button:hover {
+  background-color: #1e2438;
+}
+
+.signup-button:disabled {
+  background-color: #ccc;
+  color: #666;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+  padding: 0;
+}
+
+.login-link {
+  text-align: center;
+  color: #666;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.link {
+  color: #2D3250;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: #1e2438;
+  text-decoration: underline;
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .signup-container {
+    padding: 1rem;
+  }
+  
+  .signup-form-card {
+    padding: 2rem;
+  }
+  
+  mat-card-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-container {
+    padding: 0.5rem;
+  }
+  
+  .signup-form-card {
+    padding: 1.5rem;
+  }
+  
+  mat-card-title {
+    font-size: 1.25rem;
+  }
+  
+  .signup-form {
+    gap: 1rem;
+  }
+}

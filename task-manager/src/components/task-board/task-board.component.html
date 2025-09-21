@@ -1,0 +1,56 @@
+<div class="task-board">
+  <div class="board-header">
+    <h1>Project Dashboard</h1>
+    <p class="board-subtitle">Manage your tasks efficiently with our Kanban board</p>
+  </div>
+  
+  <!-- Add Column Form -->
+  <div class="add-column-form" *ngIf="showAddColumnForm">
+    <div class="form-overlay" (click)="onCancelAddColumn()">
+      <div class="form-content" (click)="$event.stopPropagation()">
+        <h3>Add New Column</h3>
+        <div class="form-group">
+          <input 
+            type="text" 
+            [(ngModel)]="newColumnTitle" 
+            placeholder="Enter column title"
+            class="form-control"
+            (keyup.enter)="onAddColumn()">
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-secondary" (click)="onCancelAddColumn()">Cancel</button>
+          <button class="btn btn-primary" (click)="onAddColumn()">Add Column</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="board-content">
+    <div class="columns-container">
+      <div class="column-wrapper" *ngFor="let column of columns; let i = index">
+        <app-task-column 
+          [column]="column"
+          [showNewTaskButton]="false"
+          (newTaskClick)="onNewTaskClick()"
+          (taskMoved)="onTaskMoved($event)">
+        </app-task-column>
+        
+        <!-- Delete Column Button -->
+        <button 
+          *ngIf="columns.length > 1"
+          class="delete-column-btn" 
+          (click)="onDeleteColumn(column.id)"
+          [title]="'Delete ' + column.title + ' column'">
+          🗑️
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Task Form Modal -->
+  <app-task-form 
+    *ngIf="showTaskForm"
+    (saveTask)="onSaveTask($event)"
+    (cancelForm)="onCancelForm()">
+  </app-task-form>
+</div>
